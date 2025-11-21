@@ -1,0 +1,135 @@
+..ls :- Displays a list of files and directories
+
+<img width="839" height="534" alt="image" src="https://github.com/user-attachments/assets/f331063f-b2e8-43a3-9985-da91adb16f36" />
+
+There is no files and directory here. So Lets create them.
+
+Directory:-
+
+..mkdir 1st_directory :- Create a new directory named 1st_directory
+
+<img width="837" height="533" alt="image" src="https://github.com/user-attachments/assets/08968880-d896-4624-a80f-961406ca962f" />
+
+See a new directory is created.
+
+Now lets create a file.
+
+..touch file1 : Create an empty file named file1. 
+
+<img width="844" height="545" alt="image" src="https://github.com/user-attachments/assets/bbbb6314-047d-4bf9-8d02-11d149139767" />
+
+Now how do we know that which is a file and which is a directory.
+
+..ls -l : List of large files and directories. In windows we have the option to view large icons. It is similar to that.
+
+<img width="846" height="540" alt="image" src="https://github.com/user-attachments/assets/1773d708-6763-4eb9-9842-15e9c8ebe618" />
+
+
+Notice the Large list properly. If the first character is d then its a directory, if its any other character then it is a file.
+
+There are 3 sets of permissions in linux. rwx: r is read, w is write and x is exexute.
+
+ We can also notice the number after permissions is 1 then its is a file, if its greater than 1 then its a directory. If the number is 2 then its a directory. If it is 3 this means this directory has got one sub directory. 
+
+agnivo is the name of the owner of this file or directory. sha is the group name. In linux there can be multiple users like in windown. But in linux every user must be under a user-group. Like in an organization every employee has a department. 8 is the size of the file. 8 bytes. Nov 8 9:32 is the date and time of the last modified time of the file or directory. 1st_directory is the name of the file or directory. 
+
+
+Notes:- In linux extension is not mandatory like it is in windows. In linux everything is a text file. 
+
+..ls -t : Sort the list according to its time of modification.
+
+<img width="842" height="540" alt="image" src="https://github.com/user-attachments/assets/4a32e4cd-4afb-4f9c-b146-b9bd8d15b004" />
+
+
+..ls -tl : Sort the list of large files according to its time of modification.
+
+<img width="845" height="538" alt="image" src="https://github.com/user-attachments/assets/5f003656-9003-4500-8389-76ced909514a" />
+
+
+..ls -rtl : Reverse sort the list of large files according to its time of modification
+
+<img width="842" height="542" alt="image" src="https://github.com/user-attachments/assets/ae31ece7-41fa-4759-b4ce-4efe5fb4746e" />
+
+
+..ls -p : Append \ to directory names list of directories. The names which have a forward slash ending them they are directories. The other names which has not forward slash at the end those are files.
+
+<img width="847" height="540" alt="image" src="https://github.com/user-attachments/assets/3213cb5f-314d-4b25-bedc-c11c88c78678" />
+
+In Linux you can add multiple line options (these are the line options: l, p, t, r) after a single '-' after ls.
+
+ls -a : Shows list of hidden files and directories. The directories or files which starts with a dott (.) then its a hidden file or directory. 
+
+<img width="848" height="544" alt="image" src="https://github.com/user-attachments/assets/ff2d1db0-4422-416b-aa1c-a81f180aff69" />
+
+..ls -l / :This command shows the list of files and directories in root node.
+
+<img width="757" height="767" alt="image" src="https://github.com/user-attachments/assets/f418d806-0ced-4e92-8ea0-fb6b2e54553a" />
+
+
+..cd 1st_directory : Go inside the directory 1st_directory.
+
+<img width="838" height="530" alt="image" src="https://github.com/user-attachments/assets/aeb9f13c-0590-49db-ab2c-961f64ef8f85" />
+
+
+cd: Go to home location
+
+<img width="836" height="536" alt="image" src="https://github.com/user-attachments/assets/d3ae002e-eab2-4233-9a8f-402da8a5126b" />
+
+..mkdir 1st_directory/prod: 1st_directory is a directory which is already present in home directory. This will allow as the system will create prod as a sub directory inside 1st_directory.
+
+<img width="841" height="528" alt="image" src="https://github.com/user-attachments/assets/1d8c6ce6-8456-4280-995d-d254366bc399" />
+
+See the number of 1st_directory changed from 2 to 3. A directory is already denoted by 2. So adding 1 another subdirectory inside it just adds it to the number.
+
+<img width="836" height="533" alt="image" src="https://github.com/user-attachments/assets/7c28529e-3b0b-4982-9ecf-e3b751d80b8a" />
+
+See after creating another sub directory the number increased again. And going inside the directory we can see the sub directories present there. 
+
+
+
+..mkdir 2nd_directory/prod: 2nd_directory is not present. This will show an error because backlash (/) in not allowed inside a directory name. 
+
+<img width="844" height="535" alt="image" src="https://github.com/user-attachments/assets/54fa2ed6-ef66-4636-bcdf-591649c204db" />
+
+..mkdir -p 2nd_directory/prod: This will work. This p means creating a path. This will create the directory 2nd_directory with the subdirectory prod inside it.
+
+<img width="840" height="550" alt="image" src="https://github.com/user-attachments/assets/4430aa2b-039a-4c87-bb71-90f2847fe767" />
+
+
+ls -l 1st_directory : Show the contents of the directory 1st_directory.
+
+<img width="846" height="555" alt="image" src="https://github.com/user-attachments/assets/06dff115-5831-475b-a1b7-c9788a8a99fb" />
+
+
+..ls -l > f01 : This will first create the file f01 and then it will send the output of the command ls -l into the file f01. Like printing we sent a document into the printer and tell it to print it. We are doing the same thing here.
+
+<img width="849" height="535" alt="image" src="https://github.com/user-attachments/assets/d29f5372-efcb-459d-b25e-d8ae8840ecf8" />
+
+The file is created. Now lets see whats in it.
+
+..cat f01: It will show the contents of the file f01
+
+<img width="841" height="527" alt="image" src="https://github.com/user-attachments/assets/43643d85-faf3-41ae-bf6e-280b19d65b42" />
+
+
+..cal 11 2024 > f03 : It will create a new file f03 and it will write the contents calander of month 11 (November) of 2024 into file f03.
+
+
+<img width="841" height="536" alt="image" src="https://github.com/user-attachments/assets/d397c930-c4da-4d33-aae0-eb3c2f457371" />
+
+..cat > f03
+This is a test.
+//press ctrl+d
+
+<img width="848" height="549" alt="image" src="https://github.com/user-attachments/assets/18ee590d-ee51-4994-90f3-7b05540621a8" />
+
+
+This saved the line "This is a test." into the file f03. But notice the previous contents which was the calander is gone. This commands more specifically overwrites the line into the file while removing the previous content. This command opens the file in write mode. It starts writting from the beginning of the file. So it erases the previous content. 
+
+..cat >> f05
+This is a test calander. 
+//Press ctrl+d 
+
+This will first create the file f05 and save the line into the file f05. But this command will not erase the previous content if it already exists. This commands open the file in append mode. So it doesn't erase the previous content. 
+
+<img width="846" height="553" alt="image" src="https://github.com/user-attachments/assets/4b44cf3e-e696-4b81-a5fa-b5f44277ecf4" />
