@@ -1,0 +1,146 @@
+
+
+cp -r 1st_directory/* backup
+:- * means all. Its a wild character. This command will copy all the files inside 1st_directory Directory into the backup directory. 
+
+<img width="707" height="467" alt="image" src="https://github.com/user-attachments/assets/f2ee7e17-0018-44ec-8c29-862794c4e519" />
+
+ The error was coming because /backup-files/ is an absolute path which starts from the root directory. In root directory backup_files is not a directory but a file. The second command backup_files means relative which starts from the current directory. In the the current directory backup_files is a directory so it worked the second time.
+
+rm file_name :- Delete a file.
+
+<img width="644" height="780" alt="image" src="https://github.com/user-attachments/assets/74477b02-9807-4ba9-8bd2-695b09a1ca0a" />
+
+
+rmdir directory_name :- Delete a directory. This command will only work if it is a empty directory. 
+
+<img width="686" height="389" alt="image" src="https://github.com/user-attachments/assets/68128c0e-646d-4f81-beb2-6c7ad4a2ffe0" />
+
+
+rm -r directory_name :- Delete a directory. This will work even ifs not a empty directory and has contents in it. It will delete all the contents. 
+
+<img width="716" height="439" alt="image" src="https://github.com/user-attachments/assets/5929a385-23ef-46a6-83f9-d2c65dc7aa58" />
+
+
+Note:- In linux delete is irreversible. Linux has no recycle bin like in windows. 
+
+rm -rf * :- Delete all files and directories forcefully in the present working directory. 
+
+cd ../.. :- Goes 2 step backwards. 
+
+hostname :- Command to display the hosting server name. 
+
+<img width="403" height="184" alt="image" src="https://github.com/user-attachments/assets/f347764e-5994-4b30-a281-67323c82805d" />
+
+
+ipconfig:- Ip address of the hosting server. 
+
+
+
+Permission in Linux:-
+
+rwx rwx rwx :- 
+
+First set of tex represent the permission of owner. 
+
+Second set of permission is for group users. 
+
+Third set of permission is for public user. 
+
+Example :- I am on group X. I have created a file. I am the owner of the file. My permission is on the 1st set of permission. User Y works with me in group X. Y's permission will be on the second set of permission. Similarly my boss is on Admin department. My boss's permission will be on the 3rd set of permissions. 
+
+Values of each permission. They are same across every OS. 
+
+Read :- 4
+Write:- 2
+Execute :- 1
+
+Owner can change the permission for every set of users. 
+
+chmod 755 file name:- Change the permission. 7 (Came from adding the values of Read, Write and Execute. First number is for the first set(owner))5(Came from adding the values of Read and Execute. Second number will be for 2nd set (group))5(Came from adding the values of Read and Execute. Third number will be for 3rd set (public)). 
+
+<img width="584" height="386" alt="image" src="https://github.com/user-attachments/assets/1f5eb355-8878-40a5-959e-9ed39a392ef2" />
+
+
+chmod 755 directory name:- Change the permission. 7 (Came from adding the values of Read, Write and Execute. First number is for the first set(owner))5(Came from adding the values of Read and Execute. Second number will be for 2nd set (group))5(Came from adding the values of Read and Execute. Third number will be for 3rd set (public)).
+
+<img width="603" height="114" alt="image" src="https://github.com/user-attachments/assets/24330c53-25f5-4687-9ca9-b93f11ecd362" />
+
+
+<img width="629" height="454" alt="image" src="https://github.com/user-attachments/assets/ef7a3187-be4a-494d-84b7-fd2db3918765" />
+
+
+Note:- This comamnd will change the permission to the parent directory and will nor change the permission of sub directories. 
+
+chmod -R 755 directory name :- This will change the permission of the entire Directory including the files and sub directories. 
+
+find (location) -type f(for file)/d(for directory) -name  file name/directory name:- Performs a search by its name and find its specific location. 
+
+<img width="742" height="874" alt="image" src="https://github.com/user-attachments/assets/e9de96df-e1d8-44d6-b746-caadcb182153" />
+
+I don't have the permission of execute for the others in my user group. So it is showing permission denied for them.
+
+find (location) -type f(for file)/d(for directory) -size +2M:- Performs a search by its size and find its specific location. +2M means more than 2 MB. 
+
+<img width="636" height="347" alt="image" src="https://github.com/user-attachments/assets/787afe4b-299e-408c-8869-8e2a09d08983" />
+
+
+mv directory name .directory name :- Hides the directory. 
+
+mv .directory name directory name :- Unhides the directory. 
+
+
+grep (word name) (file name) | wc -l :- Gives the count of the number of lines which contains the word. 
+
+<img width="951" height="611" alt="image" src="https://github.com/user-attachments/assets/cb29748c-7722-4e88-9658-e8210f437e05" />
+
+
+| is used to combine 2 commands. The output of the 1st command will be the input for the 2nd command. 
+
+ls -l | more :- Display the ls -l command in page format. 
+
+
+ls -l | grep drw :- Display only the directory name. The output from ls -l enters into the grep command and it searches the drw in them and displays those lines with them. 
+(But this command will also display a file if its name contains drw).
+So do this:-
+
+ls -lp | grep / :- All directory name will have a / appended to them. So this will display the directory name with the grep command. 
+
+ls -lp | grep / | wc -l :- Gives the count of directories. 
+
+ls -lp | grep -v / | wc -l :- Gives the count of files. 
+
+ps -ef :- Display the running processes. 
+
+PID is process id. PPID is parent process Id. C denotes how much CPU is used. 
+
+STIME is the starting date of the process. TTY is the terminal from where it started.  Time is the starting time. CMD is the command of the process. 
+
+tty :- Display the name of the terminal. 
+
+uptime :- Find out how much time the server is running. 
+
+ps -ef | grep bash :- Find out the process with bash. 
+
+
+
+ps = process status
+-e = show all processes
+-f = show full format (more columns)
+
+
+
+ps -f: Display all the processes owned by me. 
+
+<img width="675" height="88" alt="image" src="https://github.com/user-attachments/assets/6ee215d4-e512-482c-9ef1-fc7d258bc919" />
+
+
+
+
+
+ps -ef :- Display all the processes even the root ones.
+
+
+<img width="1064" height="847" alt="image" src="https://github.com/user-attachments/assets/8eb4e832-c48a-42da-81e7-2d14d589aac9" />
+
+kill -9 process id :- Stop the process by force. -9 means by force. 
