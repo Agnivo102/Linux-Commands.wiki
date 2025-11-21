@@ -1,1 +1,1 @@
-Welcome to the Linux-Commands wiki!
+A wiki for recording the linux commands I learned.
